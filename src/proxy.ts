@@ -35,6 +35,17 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(httpsUrl, 308);
   }
 
+  // Sous-domaine admin/gestion -> rewrite vers l'interface d'administration
+  const hostname = rawHost.split(":")[0]?.toLowerCase() ?? "";
+  if (
+    (hostname.startsWith("admin.") || hostname.startsWith("gestion.")) &&
+    (req.nextUrl.pathname === "/" || req.nextUrl.pathname === "")
+  ) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/gestion-bidossessi";
+    return NextResponse.rewrite(url);
+  }
+
   return NextResponse.next();
 }
 

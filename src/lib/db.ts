@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "bidossessi-data")
+  : path.join(process.cwd(), "data");
 export const DB_PATH = path.join(DATA_DIR, "store.db");
 
 declare global {
